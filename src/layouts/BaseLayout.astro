@@ -85,6 +85,10 @@ const websiteJsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
+    <div class="site-scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <slot />
+    <script>
+      import "../scripts/scroll-motion";
+    </script>
   </body>
 </html>
