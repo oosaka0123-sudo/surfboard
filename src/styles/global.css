@@ -501,3 +501,15 @@ h3 { font-size: 1.3rem; line-height: 1.5; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-media video, .category-media video { display: none; }
 }
+
+/* Page scroll progress, separate from the diagnosis step indicator. */
+.site-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 51;
+  height: 3px;
+  background: var(--sea);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+}
