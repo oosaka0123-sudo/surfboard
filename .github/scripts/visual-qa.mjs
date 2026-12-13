@@ -164,6 +164,53 @@ const detailLinks = page.locator('.library-card a[href^="/boards/"]');
 if ((await detailLinks.count()) !== 14) {
   throw new Error(`Expected 14 active board detail links, found ${await detailLinks.count()}`);
 }
+
+const catalog = page.locator('board-catalog-filter');
+const catalogCards = page.locator('[data-catalog-card]');
+const visibleCatalogCards = page.locator('[data-catalog-card]:visible');
+const catalogQuery = catalog.locator('[data-catalog-query]');
+const catalogCategory = catalog.locator('[data-catalog-category]');
+await catalog.waitFor({ state: 'visible' });
+if (await visibleCatalogCards.count() !== 14) throw new Error('Board catalog must begin with all 14 models');
+await catalogQuery.fill('Ｆｉｒｅｗｉｒｅ seaside beyond');
+if (await visibleCatalogCards.count() !== 1 || !await visibleCatalogCards.first().locator('a[href="/boards/firewire-seaside-beyond/"]').count()) {
+  throw new Error('Catalog search did not normalize full-width letters and match brand + model');
+}
+const seasideCategory = await visibleCatalogCards.first().getAttribute('data-catalog-category');
+const otherCategory = (await catalogCategory.locator('option').evaluateAll((options) => options.map((option) => option.value)))
+  .find((option) => option && option !== seasideCategory);
+if (!otherCategory) throw new Error('Cannot verify catalog cross-filtering: only one category');
+await catalogCategory.selectOption(otherCategory);
+if (await visibleCatalogCards.count() || !await page.locator('[data-catalog-empty]').isVisible() ||
+    !(await catalog.locator('[role="status"]').textContent())?.startsWith('0')) {
+  throw new Error('Catalog combined filters must display a zero-result state');
+}
+await catalogQuery.fill('');
+const expectedCategoryCount = await catalogCards.evaluateAll(
+  (cards, value) => cards.filter((card) => card.getAttribute('data-catalog-category') === value).length,
+  otherCategory,
+);
+if (await visibleCatalogCards.count() !== expectedCategoryCount || expectedCategoryCount === 0) {
+  throw new Error('Catalog category filter showed unexpected models');
+}
+await catalog.locator('[data-catalog-reset]').click();
+if (await visibleCatalogCards.count() !== 14 || await catalogQuery.inputValue() || await catalogCategory.inputValue() ||
+    !await catalogQuery.evaluate((element) => element === document.activeElement)) {
+  throw new Error('Catalog reset did not show all models and restore search focus');
+}
+const noJsCatalog = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+try {
+  const noJsPage = await noJsCatalog.newPage();
+  await noJsPage.goto(baseURL + '/boards/', { waitUntil: 'domcontentloaded' });
+  if (await noJsPage.locator('[data-catalog-card]:visible').count() !== 14 ||
+      !await noJsPage.locator('board-catalog-filter').isHidden()) {
+    throw new Error('All catalog cards must remain usable without JavaScript');
+  }
+} finally {
+  await noJsCatalog.close();
+}
+console.log('Catalog filter QA passed (full-width search, combined filters, reset, no JavaScript).');
+
 await detailLinks.filter({ hasText: '詳しく見る' }).first().click();
 await page.waitForLoadState('networkidle');
 if (!new URL(page.url()).pathname.startsWith('/boards/')) throw new Error('Board library detail link did not open a board detail page');

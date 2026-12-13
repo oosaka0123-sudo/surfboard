@@ -9,6 +9,17 @@ const typeFor = (category: string) => boardTypeBySlug(BOARD_TYPE_BY_CATEGORY[cat
 
 const active = BOARD_MODELS.filter((board) => board.status === 'active');
 const research = BOARD_MODELS.filter((board) => board.status === 'research');
+
+const categoryLabels: Record<(typeof active)[number]['category'], string> = {
+  groveler: '小波用',
+  hybrid: 'ハイブリッド',
+  fish: 'フィッシュ',
+  twin: 'ツイン',
+  midlength: 'ミッドレングス',
+  performance: 'パフォーマンス',
+};
+const categories = [...new Set(active.map(({ category }) => category))];
+
 ---
 
 <BaseLayout
@@ -36,9 +47,27 @@ const research = BOARD_MODELS.filter((board) => board.status === 'research');
           <p>同じ30L前後でも、幅・フィン・アウトライン・設計意図で性格は変わります。</p>
         </div>
 
-        <div class="library-grid">
+        <board-catalog-filter class="catalog-filter" hidden>
+          <label>
+            <span>メーカー名・モデル名で検索</span>
+            <input type="search" autocomplete="off" placeholder="例：Firewire、Seaside" aria-controls="board-catalog-results" data-catalog-query />
+          </label>
+          <label>
+            <span>カテゴリー</span>
+            <select aria-controls="board-catalog-results" data-catalog-category>
+              <option value="">すべて</option>
+              {categories.map((category) => <option value={category}>{categoryLabels[category]}</option>)}
+            </select>
+          </label>
+          <button type="button" class="button button-secondary" data-catalog-reset>絞り込みを解除</button>
+          <p role="status" aria-atomic="true" data-catalog-count>{active.length}件</p>
+        </board-catalog-filter>
+
+        <p class="board-note catalog-empty" data-catalog-empty hidden>一致するモデルがありません。検索語やカテゴリーを変えてみてください。</p>
+
+        <div class="library-grid" id="board-catalog-results">
           {active.map((board) => (
-            <article class="library-card">
+            <article class="library-card" data-catalog-card data-catalog-name={board.brand + " " + board.model} data-catalog-category={board.category}>
               <div class="mini-board" aria-hidden="true">
                 <img src={typeFor(board.category).image} width={typeFor(board.category).width} height={typeFor(board.category).height} alt="" loading="lazy" decoding="async" />
               </div>
@@ -93,3 +122,84 @@ const research = BOARD_MODELS.filter((board) => board.status === 'research');
   </main>
   <SiteFooter />
 </BaseLayout>
+
+
+<style>
+  .catalog-filter[hidden], .catalog-empty[hidden], .library-card[hidden] { display: none; }
+  .catalog-filter {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+  }
+  .catalog-filter label { display: grid; gap: 5px; min-width: 0; font-size: .9rem; font-weight: 700; }
+  .catalog-filter input, .catalog-filter select {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  .catalog-filter button { min-height: 44px; }
+  .catalog-filter p { margin: 0; color: var(--muted); }
+  @media (min-width: 720px) {
+    .catalog-filter { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; }
+  }
+</style>
+
+<script>
+  const normalizeCatalogText = (value: string) =>
+    value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+  class BoardCatalogFilter extends HTMLElement {
+    connectedCallback() {
+      if (!this.hidden) return;
+
+      const section = this.closest('section');
+      const search = this.querySelector<HTMLInputElement>('[data-catalog-query]');
+      const category = this.querySelector<HTMLSelectElement>('[data-catalog-category]');
+      const reset = this.querySelector<HTMLButtonElement>('[data-catalog-reset]');
+      const count = this.querySelector<HTMLElement>('[data-catalog-count]');
+      const empty = section?.querySelector<HTMLElement>('[data-catalog-empty]');
+      const cards = [...(section?.querySelectorAll<HTMLElement>('[data-catalog-card]') ?? [])].map((element) => ({
+        element,
+        category: element.dataset.catalogCategory,
+        text: normalizeCatalogText(element.dataset.catalogName ?? ''),
+      }));
+      if (!search || !category || !reset || !count || !empty || !cards.length) return;
+
+      const filter = () => {
+        const words = normalizeCatalogText(search.value).split(' ').filter(Boolean);
+        let visible = 0;
+        for (const card of cards) {
+          const matches = (!category.value || category.value === card.category) &&
+            words.every((word) => card.text.includes(word));
+          card.element.hidden = !matches;
+          if (matches) visible += 1;
+        }
+        count.textContent = String(visible) + '件';
+        empty.hidden = visible > 0;
+      };
+      search.addEventListener('input', filter);
+      category.addEventListener('change', filter);
+      reset.addEventListener('click', () => {
+        search.value = '';
+        category.value = '';
+        filter();
+        search.focus();
+      });
+      filter();
+      this.hidden = false;
+    }
+  }
+
+  if (!customElements.get('board-catalog-filter')) customElements.define('board-catalog-filter', BoardCatalogFilter);
+</script>
