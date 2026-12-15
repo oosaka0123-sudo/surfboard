@@ -181,6 +181,21 @@ export const BOARD_MODELS: BoardModel[] = [
     category: 'fish',
     fins: ['quad'],
     representativeSku: { length: "5'5", widthIn: 20.9375, thicknessIn: 2.5, volumeL: 31.5 },
+    stockSkus: [
+      { length: "5'2", widthIn: 20, thicknessIn: 2.3125, volumeL: 26.5 },
+      { length: "5'3", widthIn: 20.3125, thicknessIn: 2.375, volumeL: 28.2 },
+      { length: "5'4", widthIn: 20.625, thicknessIn: 2.4375, volumeL: 29.8 },
+      { length: "5'5", widthIn: 20.9375, thicknessIn: 2.5, volumeL: 31.5 },
+      { length: "5'6", widthIn: 21.25, thicknessIn: 2.5, volumeL: 32.7 },
+      { length: "5'7", widthIn: 21.625, thicknessIn: 2.5, volumeL: 33.6 },
+      { length: "5'8", widthIn: 21.9375, thicknessIn: 2.5625, volumeL: 35.4 },
+      { length: "5'9", widthIn: 22.25, thicknessIn: 2.625, volumeL: 37.3 },
+      { length: "5'10", widthIn: 22.625, thicknessIn: 2.6875, volumeL: 39.4 },
+      { length: "5'11", widthIn: 22.75, thicknessIn: 2.75, volumeL: 41.1 },
+      { length: "6'0", widthIn: 22.875, thicknessIn: 2.9375, volumeL: 44.8 },
+      { length: "6'1", widthIn: 22.9375, thicknessIn: 3, volumeL: 46.5 },
+    ],
+    skuCoverage: 'full',
     verifiedClaims: {
       extraPaddlePower: true,
       smallWaveFocus: true,
@@ -188,7 +203,7 @@ export const BOARD_MODELS: BoardModel[] = [
     source: {
       tier: 'manufacturer',
       url: 'https://www.firewiresurfboards.com/products/seaside',
-      checkedAt: '2026-09-26',
+      checkedAt: '2026-12-15',
       note: 'FirewireはSeasideを1〜5ftの小さく弱い波向けとし、十分なパドル力を特徴に挙げています。',
     },
     cautions: ['フィッシュ／クアッド特有の乗り味は、一般的なスラスターとは別物として考えてください。'],
@@ -201,6 +216,12 @@ export const BOARD_MODELS: BoardModel[] = [
     category: 'midlength',
     fins: ['manufacturer-options'],
     representativeSku: { length: "6'8", widthIn: 20.75, thicknessIn: 2.625, volumeL: 40.9 },
+    stockSkus: [
+      { length: "6'8", widthIn: 20.75, thicknessIn: 2.625, volumeL: 40.9 },
+      { length: "7'0", widthIn: 21.375, thicknessIn: 2.6875, volumeL: 45.3 },
+      { length: "7'4", widthIn: 21.75, thicknessIn: 2.75, volumeL: 49.5 },
+    ],
+    skuCoverage: 'full',
     verifiedClaims: {
       smallWaveFocus: true,
       allConditions: true,
@@ -208,7 +229,7 @@ export const BOARD_MODELS: BoardModel[] = [
     source: {
       tier: 'manufacturer',
       url: 'https://www.firewiresurfboards.com/products/prestige-seaside-beyond',
-      checkedAt: '2026-09-26',
+      checkedAt: '2026-12-15',
       note: 'Firewireは1〜5ftを推奨範囲とし、ごく小さい日からサイズのある波まで使える汎用性を説明しています。',
     },
     cautions: ['これはミッドレングスのフィッシュ系です。ロングボード推奨として扱いません。'],
