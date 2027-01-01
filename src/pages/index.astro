@@ -1,4 +1,5 @@
 ---
+import ShapeLab from '../components/ShapeLab.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -22,38 +23,36 @@ const troubles = [
   <main>
     <section class="hero hero-video" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="metadata" src="/media/hero-surf.mp4"></video>
-        <div class="hero-fallback"></div>
+        <img src="/media/lineup.webp" fetchpriority="high" alt="" />
       </div>
       <div class="hero-overlay"></div>
       <div class="container hero-content">
-        <p class="hero-category">45〜60歳のための <strong>サーフボード診断</strong></p>
-        <p class="eyebrow">NEXT BOARD, BETTER SURF</p>
-        <h1 id="hero-title"><span class="hero-line">今の自分に合う</span><span class="hero-line">サーフボード、</span><span class="hero-line hero-accent">もう迷わない。</span></h1>
-        <p class="lead">まず「コンペ用・レトロフィッシュ・ミッドレングス」から方向を選び、今の自分に合う候補を絞ります。</p>
+        <p class="film-tag">SURFBOARD FINDER <i></i> JAPAN</p>
+        <h1 id="hero-title" aria-label="FIND YOUR NEXT BOARD. 今の自分に合うサーフボード診断">
+          <svg viewBox="0 0 640 205" aria-hidden="true">
+            <text x="0" y="91" textLength="506" lengthAdjust="spacingAndGlyphs">FIND YOUR</text>
+            <text x="0" y="193" textLength="606" lengthAdjust="spacingAndGlyphs">NEXT BOARD</text>
+            <circle cx="624" cy="182" r="11" fill="var(--sun)" stroke="none"/>
+          </svg>
+        </h1>
+        <p class="film-lead">今の自分に合う、次の一本を。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/diagnosis/">サーフボード診断をはじめる</a>
-          <a class="button button-ghost" href="#styles">ボードタイプを見る</a>
+          <a class="button button-primary" href="/diagnosis/">無料でボード診断 <span aria-hidden="true">↗</span></a>
+          <a class="lineup-link" href="#styles">ボードを見比べる　↓</a>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="診断の特徴">
-      <ul class="container">
-        <li><strong>ロングボードは対象外</strong><span>ショート〜ミッドに絞って比較</span></li>
-        <li><strong>理由が分かる診断</strong><span>発火したルールをそのまま表示</span></li>
-        <li><strong>広告で順位を変えない</strong><span>メーカー一次情報のみ使用</span></li>
-      </ul>
-    </section>
+    <ShapeLab />
 
     <section id="diagnosis" class="section intro-section">
       <div class="container split">
         <div>
           <p class="kicker">01 / DIAGNOSIS</p>
-          <h2>L数だけでは、<br />あなたの板は決まらない。</h2>
+          <h2>同じ30Lでも、<br />乗り味は違う。</h2>
         </div>
         <div class="intro-copy">
-          <p>同じ30Lでも、幅・ロッカー・テール・レールで乗り味は別物。だからこのサイトは「何L？」で終わらず、今のあなたとの相性を見ます。</p>
+          <p>いつもの波、月に海へ行く回数、今の板で感じる悩み。45〜60歳の週末サーファーに向けて、ショートからミッドレングスまで、次の候補を絞ります。</p>
           <a class="text-link" href="#how">診断の考え方を見る →</a>
         </div>
       </div>
@@ -78,9 +77,9 @@ const troubles = [
         <div class="section-head">
           <div>
             <p class="kicker">02 / BOARD TYPES</p>
-            <h2>次の1本は、5つの方向から。</h2>
+            <h2>THE LINEUP</h2>
           </div>
-          <p>ロングボードは対象外。ショート〜ミッドの「まだ動ける、でも楽」を中心に比較します。</p>
+          <p>5つの形を同じ縮尺で比較。気になる板を選ぶと、選び方とモデルを確認できます。</p>
         </div>
         <div class="board-grid">
           {BOARD_TYPES.map((board, i) => (
@@ -127,9 +126,9 @@ const troubles = [
     <section class="section result-preview">
       <div class="container result-shell">
         <div class="result-copy">
-          <p class="kicker">RESULT PREVIEW</p>
+          <p class="kicker">RESULT PREVIEW　/　診断例</p>
           <h2>数字より、<br />「なぜ合うか」が分かる。</h2>
-          <p>診断理由は発火ルールから表示。AIが雰囲気でおすすめするサイトにはしません。</p>
+          <p>今の板と比べて、何が楽になり、何に慣れが必要か。回答に沿って理由を示します。広告の有無で順位は変わりません。</p>
         </div>
         <div class="result-card">
           <span class="fit-label">かなり合う</span>

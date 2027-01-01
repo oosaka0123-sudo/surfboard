@@ -1,0 +1,75 @@
+/* Surfboard Finder — Lineup */
+:root {
+  --navy:#0a1414; --navy-2:#142322; --navy-deep:#060d0e;
+  --sea:#155b51; --sea-deep:#12443c; --sea-soft:#e0efe9;
+  --sun:#d0ff49; --sun-soft:#effacb; --aqua:#ace4d9;
+  --paper:#f6f7f2; --sand:#eaeee8; --sand-2:#dfe6df;
+  --ink:#101b1b; --muted:#475954; --line:#c8d3cc;
+  --radius:4px; --radius-lg:8px; --font-serif:var(--font-sans);
+}
+.site-header { background:#081010f5; }
+.brand {font:900 16px/.95 Arial,sans-serif;letter-spacing:-.045em;gap:7px}
+.brand-name-short {font-size:12px}
+.header-cta,.button {border-radius:40px;box-shadow:none}
+.header-cta:hover,.button-primary:hover {background:#e2ff91}
+.hero {min-height:clamp(570px,84svh,900px);align-items:center;background:#0a1919}
+.hero-media img {width:100%;height:100%;object-fit:cover;object-position:64% center}
+.hero-overlay {background:linear-gradient(90deg,#020b0ce0,transparent 72%),linear-gradient(0deg,#060b0c,transparent 27%)}
+.hero-content {padding:80px 0}
+.film-tag {display:flex;gap:14px;align-items:center;margin:0;color:var(--sun);font:700 12px/1.4 Arial,sans-serif;letter-spacing:.16em}
+.film-tag i {width:38px;height:1px;background:currentColor}
+.hero h1 {margin:24px 0;width:min(51vw,690px);max-width:100%}
+.hero h1 svg {display:block;width:100%;fill:white;stroke:white;stroke-width:3;overflow:visible;font:900 125px Arial,sans-serif;letter-spacing:-4px}
+.film-lead {font-weight:700;font-size:clamp(18px,1.7vw,26px);letter-spacing:.06em;margin:0}
+.hero-actions {align-items:center;gap:26px}
+.hero-actions .button {gap:24px;padding:0 26px;min-height:58px}
+.hero-actions span {font-size:22px}
+.lineup-link {text-underline-offset:7px;font-size:15px;font-weight:700}
+.lab,.board-section {color:white;background:#060b0c;--muted:#b3c3bf;--line:#34403f}
+.lab {padding:42px 0 60px}
+.lab-head,.lab-controls {display:flex;gap:20px;align-items:center;justify-content:space-between}
+.lab-head span,.lab-controls p {color:#bccac7;font-size:.94rem;margin:0}
+.lab canvas {width:100%;height:auto;display:block;background:radial-gradient(ellipse,#23302f70,transparent 70%);margin:20px auto}
+.lab button {min-width:72px;min-height:46px;background:none;border:1px solid var(--line);color:white;border-radius:30px;cursor:pointer;font-size:16px}
+.lab button[aria-pressed=true] {background:var(--sun);color:#081010}
+.lab input {width:100%;height:44px;accent-color:var(--sun);cursor:ew-resize;margin:16px auto 0}
+.lab :focus-visible,.board-section :focus-visible {outline-color:var(--sun)}
+.board-section .kicker,.board-number,.card-arrow {color:var(--sun)}
+.board-section h2 {font:900 clamp(36px,6vw,82px)/1 Arial,sans-serif;letter-spacing:-.055em}
+.board-card {color:white;background:#0c1112;border-color:#26302f}
+.board-card:hover {border-color:var(--sun)}
+.board-trait span {color:white}
+.board-shape-wrap {justify-content:center}
+.board-card h3 {font:900 clamp(22px,2.2vw,32px)/1.2 Arial,sans-serif;letter-spacing:-.035em}
+.trouble-chip {border-width:0 0 1px;border-radius:0}
+.guides-section .trouble-chip {background:transparent}
+:is(.diagnosis-hero,.boards-hero,.method-hero,.policy-hero,.guide-hero,.category-hero) {
+  background:linear-gradient(100deg,#051010 10%,#061917ee 52%,#07111277),url('/media/lineup.webp') 65% 48%/cover;
+  color:white;
+}
+@media(max-width:760px){
+  .hero {align-items:end;min-height:clamp(630px,86svh,840px)}
+  .hero-media {bottom:30%}
+  .hero-media img {object-position:76% center}
+  .hero-overlay {background:linear-gradient(0deg,#060b0c 31%,#060b0cc9 44%,transparent 68%)}
+  .hero-content {padding:0 0 38px}
+  .hero h1 {width:min(100%,430px);margin:16px 0}
+  .hero-actions {display:grid;text-align:center;gap:18px;margin-top:22px}
+  .hero-actions .button {min-height:54px}
+  .film-tag {font-size:11px}
+  .lab-controls,.lab-head {align-items:flex-start;flex-direction:column;gap:10px}
+  .lab-controls p {min-height:3.6em}
+  .lab canvas {margin:28px auto}
+}
+@media(max-width:360px){
+  .header-inner {gap:4px}
+  .brand svg {width:30px}
+  .header-cta {padding:0 9px;font-size:13px}
+  .nav-menu summary {width:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-media img {animation:swell 4.8s ease-out both;transform-origin:72% 50%}
+  .hero-content {animation:rise .65s ease-out both}
+  @keyframes swell {from{transform:scale(1.055)} to{transform:scale(1)}}
+  @keyframes rise {from{opacity:.4;transform:translateY(18px)} to{opacity:1;transform:none}}
+}
